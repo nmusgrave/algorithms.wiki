@@ -22,42 +22,33 @@
 
 
 ## Map
-### Operations
-* insert(key, value)
-* find(key)
-* remove(key)
-
-### Implementation
-
-|                | insert       | find     | delete       |
+|                | insert(k,v)       | find(k)     | delete(k)       |
 |----------------|--------------|----------|--------------|
 | unsorted ll    | O(1)         | O(n)     | O(n)         |
 | unsorted array | O(1)         | O(n)     | O(n)         |
 | sorted array   | O(log n + n) | O(log n) | O(log n + n) |
 
++ TODO alternate implementations
+
 
 ## Priority Queue
 Performed upon data with an intrinsic ordering property, that guarantees lower priority items are removed earlier.
-### Operations
-* insert
-* delete_min
 
-### Implementation
-|                      	| insert 	| delete_min 	|
+| **Worst Case**       	| insert 	| delete_min 	|
 |----------------------	|--------	|------------	|
 | unsorted array       	| O(1)   	| O(n)       	|
 | unsorted linked list 	| O(1)   	| O(n)       	|
 | sorted array         	| O(n)   	| O(1)       	|
 | sorted linked list   	| O(n)   	| O(1)       	|
 | binary search tree   	| O(n)   	| O(n)       	|
-These are not so great. Therefore:
-* Typically by a **binary heap**. Binary tree with completeness (all levels full, except maybe last) and ordering property. 
-* height log n
-* insert O(log n) worst case. O(1) avg case. Insert value at last leaf, and percolate up by repeatedly switching node with parent.
-* delete_min O(log n) worst case. Remove min element. Put last leaf at root, and swap with smallest child till not needed.
-* searching, sorting, v inefficient. Find max in O(n)
-* can represent in an array, where child = cur index (+ 1)
-* build heap: Floyd's Method. Make arbitrary complete tree, then fix from bottom-up. n/4 nodes percolate at most 1 level, n/8 at most 2, .... -> O(n)
+| binary heap   	| O(log n)   	| O(log n)     	|
+
++ Typically by a **binary heap**. Binary tree with completeness (all levels full, except maybe last) and ordering property. Height O(log n)
++ insert O(log n) worst case. O(1) avg case. Insert value at last leaf, and percolate up by repeatedly switching node with parent.
++ delete_min O(log n) worst case. Remove min element. Put last leaf at root, and swap with smallest child till not needed.
++ searching, sorting, v inefficient. Find max in O(n)
++ can represent in an array, where child = cur index (+ 1)
++ build heap: Floyd's Method. Make arbitrary complete tree, then fix from bottom-up. n/4 nodes percolate at most 1 level, n/8 at most 2, .... -> O(n)
 
 
 ## Binary Tree
@@ -108,6 +99,24 @@ Key properties:
   + Worst case = cost(find) + cost(imbalance) = O(log n) + O(log n) + O(1) = O(log n)
 ![AVL Tree Rotations](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/AVL_Tree_Rebalancing.svg/2000px-AVL_Tree_Rebalancing.svg.png)
 + build tree has worst case O(n log n)
+
+
+## Hashing
+Motivation: if have sparsely populated data set, but large key space, what is an efficient way to access each element? Need
++ fast to compute hash function
++ few collisions. How resolve when they occur?
+  + separate chaining, where load factor **lambda** is average number of items hashed to a bucket. Should remain lambda < 2
+  + open addressing, where collisions insert at the next available adjacent location. **Probe** to locate next spot.
+  + ith probed location = (h(k) + f(i)) % P, where f(0) = 0, and f(i) is probing function
+  + linear probing: f(i) = i. Cons: gives **primary clustering** of data around popular buckets. Very bad performance when lambda > 1/2. A ton of cache misses when lambda gets large. Pros: insert guaranteed to succeed when lambda < 1. 
+  + quadratic probing: f(i) = i^2. Cons: requires lower load factor. Suffers from **secondary clustering**. Pros: success guaranteed when lambda < 1/2. For prime table size P, and all 0 <= i, j <= P/2
+
+ `(h(k) + i^2) % P != (h(k) + j^2) % P`
+
++ good distribution of hash locations
++ h(k) = f(k) % P
+  + P is typically a prime table size
+
 
 ## Splay Tree
 
