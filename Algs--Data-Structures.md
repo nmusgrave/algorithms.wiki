@@ -1,5 +1,3 @@
-Algs/Data Structures
-
 # Abstract Data Types
 ## Queue
 ### Operations
