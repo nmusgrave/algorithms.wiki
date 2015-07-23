@@ -71,6 +71,7 @@ Key properties:
 + insert has 4 cases where it may need to fix tree after inserting. 
   + Left-left, left-right (insert on right of left child, so rotate left child's right up 2x), and vice-versa for other side of tree. 
   + Worst case = cost(find) + cost(imbalance) = O(log n) + O(log n) + O(1) = O(log n)
+![AVL Tree Rotations](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/AVL_Tree_Rebalancing.svg/2000px-AVL_Tree_Rebalancing.svg.png)
 + build tree has worst case O(n log n)
 
 ## Splay Tree
