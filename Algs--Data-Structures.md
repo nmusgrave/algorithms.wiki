@@ -5,10 +5,19 @@
 * pop
 * is_empty
 ### Implementations
-* array: Can shift all elements on every pop. Alternately, circular by keeping track of current index for head/tail of queue. Very expensive when queue is full- must copy over all elements.
-    // wrap around when insert:
-    front = (front + 1) % size 
-* linked list: very fast insert/delete, can grow large cheaply. 
+* array: Can shift all elements on every pop. Alternately, circular by keeping track of current index for head/tail of queue. Pros: More space efficient, memory locality. Cons: Very expensive when queue is full- must copy over all elements
+
+    `front = (front + 1) % size // wrap around when insert`
+
+* linked list: very fast insert/delete if keep pointers to head and tail, can grow large cheaply. Pros: No resizing necessary. Cons: more memory since storing pointers as well
+
+## Stack
+### Operations
+* push
+* pop
+
+### Implementations
+* TODO
 
 
 ## Map
@@ -24,6 +33,30 @@
 | unsorted ll    | O(1)         | O(n)     | O(n)         |
 | unsorted array | O(1)         | O(n)     | O(n)         |
 | sorted array   | O(log n + n) | O(log n) | O(log n + n) |
+
+## Priority Queue
+### Operations
+Performed upon data with an intrinsic ordering property, that guarantees lower priority items are removed earlier.
+* insert
+* delete_min
+
+### Implementation
+
+*                insert deleteMin
+  * Unsorted array ...O(1)   O(n)
+  * Unsorted ll ......O(1)   O(n)
+  * Sorted array .....O(n)   O(1) - if sorted in reverse
+  * Sorted ll ........O(n)   O(1)
+  * BST ..............O(n)   O(n)
+
+Typically by a **binary heap**. Binary tree with completeness (all levels full, except maybe last) and ordering property. 
+* height log n
+* insert O(log n) worst case. O(1) avg case. Insert value at last leaf, and percolate up by repeatedly switching node with parent.
+* delete_min O(log n) worst case. Remove min element. Put last leaf at root, and swap with smallest child till not needed.
+* searching, sorting, v inefficient. Find max in O(n)
+* can represent in an array, where child = cur index (+ 1)
+* build heap: Floy'd Method. Make arbitrary complete tree, then fix from bottom-up. n/4 nodes percolate at most 1 level, n/8 at most 2, .... -> O(n)
+
 
 ## Binary Tree
 ### Operations
@@ -79,6 +112,11 @@ Key properties:
 ## B Tree
 
 ## Red-Black Tree 
+
+## Hash Map
+
+## Hash Set
+
 
 # Java Particulars
 
