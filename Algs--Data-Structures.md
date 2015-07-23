@@ -43,15 +43,15 @@ Performed upon data with an intrinsic ordering property, that guarantees lower p
 * delete_min
 
 ### Implementation
-
-*                insert deleteMin
-  * Unsorted array ...O(1)   O(n)
-  * Unsorted ll ......O(1)   O(n)
-  * Sorted array .....O(n)   O(1) - if sorted in reverse
-  * Sorted ll ........O(n)   O(1)
-  * BST ..............O(n)   O(n)
-
-Typically by a **binary heap**. Binary tree with completeness (all levels full, except maybe last) and ordering property. 
+|                      	| insert 	| delete_min 	|
+|----------------------	|--------	|------------	|
+| unsorted array       	| O(1)   	| O(n)       	|
+| unsorted linked list 	| O(1)   	| O(n)       	|
+| sorted array         	| O(n)   	| O(1)       	|
+| sorted linked list   	| O(n)   	| O(1)       	|
+| binary search tree   	| O(n)   	| O(n)       	|
+These are not so great. Therefore:
+* Typically by a **binary heap**. Binary tree with completeness (all levels full, except maybe last) and ordering property. 
 * height log n
 * insert O(log n) worst case. O(1) avg case. Insert value at last leaf, and percolate up by repeatedly switching node with parent.
 * delete_min O(log n) worst case. Remove min element. Put last leaf at root, and swap with smallest child till not needed.
