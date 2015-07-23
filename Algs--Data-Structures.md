@@ -4,7 +4,8 @@
 * push
 * pop
 * is_empty
-### Implementations
+
+### Implementation
 * array: Can shift all elements on every pop. Alternately, circular by keeping track of current index for head/tail of queue. Pros: More space efficient, memory locality. Cons: Very expensive when queue is full- must copy over all elements
 
     `front = (front + 1) % size // wrap around when insert`
@@ -34,9 +35,10 @@
 | unsorted array | O(1)         | O(n)     | O(n)         |
 | sorted array   | O(log n + n) | O(log n) | O(log n + n) |
 
+
 ## Priority Queue
-### Operations
 Performed upon data with an intrinsic ordering property, that guarantees lower priority items are removed earlier.
+### Operations
 * insert
 * delete_min
 
@@ -55,7 +57,7 @@ Typically by a **binary heap**. Binary tree with completeness (all levels full, 
 * delete_min O(log n) worst case. Remove min element. Put last leaf at root, and swap with smallest child till not needed.
 * searching, sorting, v inefficient. Find max in O(n)
 * can represent in an array, where child = cur index (+ 1)
-* build heap: Floy'd Method. Make arbitrary complete tree, then fix from bottom-up. n/4 nodes percolate at most 1 level, n/8 at most 2, .... -> O(n)
+* build heap: Floyd's Method. Make arbitrary complete tree, then fix from bottom-up. n/4 nodes percolate at most 1 level, n/8 at most 2, .... -> O(n)
 
 
 ## Binary Tree
