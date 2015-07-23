@@ -62,7 +62,16 @@ Motivation: shallower tree is faster to operate upon, so ensure depth is O(log n
 Key properties:
 + every subtree is an AVL tree
 + |height(node.left) - height(node.right)| is at most 1
-
++ n > m(h) gives minimum nodes for tree of height h
+  + m(0) = 1, m(1) = 2
+  + m(h) = 1 + m(h-2) + m(h-1)
+### Operations
++ height(node) = max(height(node.left), height(node.right)) + 1
++ find
++ insert has 4 cases where it may need to fix tree after inserting. 
+  + Left-left, left-right (insert on right of left child, so rotate left child's right up 2x), and vice-versa for other side of tree. 
+  + Worst case = cost(find) + cost(imbalance) = O(log n) + O(log n) + O(1) = O(log n)
++ build tree has worst case O(n log n)
 
 ## Splay Tree
 
