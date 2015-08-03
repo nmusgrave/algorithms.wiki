@@ -2,9 +2,6 @@
 Given some target number N and set of coin denominations, return the smallest combination of coins.
 Time complexity O(MN), where M is the target value and N is the number of distinct coins. Space O(M)
 
-coin_values = [1, 5, 10, 25]
-int target
-
 **greedy approach**: iterate over the given coin values from greatest to smallest. On each iteration, select as many of that coin_value as possible to reach target. Return a combination, where combination[i] denotes denotes number of coin_values[i] in solution. 
 
 However, does not work for all coin denominations.
@@ -15,28 +12,33 @@ Complexity: Time O(M), where M is target value. Space O(N), where N is number of
 **dynamic programming**: build up array of optimal solutions for target values from 0 to given, where some optimal solution opt is as follows:
 
 opt(i) = for some coin in coin_values: {min of 1 + opt(i - coin)}
-    
-    int[target] cost; // number of coins for ith solution
-    int[target] store; // coin stored for ith solution
-    int min = infinity
-    // build up subproblem solutions
-    for (int i = 1; i < target; i++) {
-        for (int coin in coin_values) {
-            if (cost[i - coin] < min) {
-                cost[i] = cost[i - coin] + 1;
-                min = cost[i];
-                store[i] = coin;
+
+    // Complexity: Time O(M N), Space O(M N)
+    void make_change(int target) {
+        int[] coin_values = [1, 5, 10, 25];
+
+        // number of coins for ith solution
+        int[target] cost = new int[target];
+        // coin stored for ith solution
+        int[target] store = new int[target];
+        int min = infinity;
+        // build up subproblem solutions
+        for (int i = 1; i < target; i++) {
+            for (int coin in coin_values) {
+                if (cost[i - coin] < min) {
+                    cost[i] = cost[i - coin] + 1;
+                    min = cost[i];
+                    store[i] = coin;
+                }
             }
         }
+        // backtrace to output final solution
+        int i = target;
+        while (i > 0) {
+            print(store[i]);
+            i -= store[i];
+        }
     }
-    // backtrace to output final solution
-    int i = target;
-    while (i > 0) {
-        print(store[i]);
-        i -= store[i];
-    }
-
-Complexity: Time O(M N), Space O(M N).
 
 # Implement thread-safe circular buffer
 A reference to the next writable and readable locations are stored. To distinguish between an empty and a full buffer, there is always one empty slot between tail and head.
@@ -89,11 +91,42 @@ Note: if capacity is a power of 2, faster to use (n & buffer.size()) instead of 
         }
     }
 
-# [Airbnb Hosting](http://www.glassdoor.com/Interview/Provide-a-set-of-positive-integers-an-array-of-integers-Each-integer-represent-number-of-nights-user-request-on-Airbnb-QTN_939288.htm)
- Provide a set of positive integers (an array of integers   ). Each integer represent number of nights user request on Airbnb.com. If you are a host, you need to design and implement an algorithm to find out the maximum number a nights you can accommodate. The constrain is that you have to reserve at least one day between each request, so that you have time to clean the room. Example: 1) Input: [1, 2, 3] ===&gt; output: 4, because you will pick 1 and 3 2) input: [5, 1, 2, 6] ===&gt; output: 11, because you will pick 5 and 6 3) input: [5, 1, 2, 6, 20, 2] ===&gt; output: 27, because you will pick 5, 2, 20 
+# [Scheduling: Hosting Guests](http://www.glassdoor.com/Interview/Provide-a-set-of-positive-integers-an-array-of-integers-Each-integer-represent-number-of-nights-user-request-on-Airbnb-QTN_939288.htm)
+Given a set of positive integers, where each integer represents the number of nights of a guest's stay. Since a host needs at least one day between each request, adjacent integers can not be selected. Design and implement an algorithm to maximize the number of nights a host is booked for.
+
+Examples:
++ Given: [1, 2, 3] ===&gt; return: 4, by picking 1 and 3
++ Given: [5, 1, 2, 6] ===&gt; return: 11, by picking 5 and 6
++ Given: [5, 1, 2, 6, 20, 2] ===&gt; return: 27, by picking 5, 2, 20
+
+
+    // Assume at least 3 bookings
+    // Complexity: Time O(N), Space O(N)
+
+    int schedule_bookings(int[] schedule) {
+        // opt[i] = maximum number of days for first i bookings in schedule
+        int opt[] = new int[schedule.length()];
+        opt[0] = schedule[0];
+        opt[1] = max(schedule[0], schedule[1]);
+        opt[2] = max(schedule[0] + schedule[2]), schedule[1]);
+        int i = 3;
+        while (i < schedule.length()) {
+            opt[i] = max(opt[i - 3], opt[i - 2]) + schedule[i], opt[i - 1]);
+            i++;
+        }
+        return opt[schedule.length() - 1];
+    }
+
 
 # Word Search
-Given a dictionary, and a matrix of letters, find all the words in the matrix that are in the dictionary. (Going across, down or diagonally)  
+Given a set of words, and a matrix of letters, find all the words in the matrix that are in the dictionary. (Going across, down or diagonally)  
+
+    Set<String> word_search(Set<String> words, char[][] matrix) {
+        Set<String> found;
+        return found;
+    }
+
+
 
 # Airbnb
 After the initial housekeeping with recruiters you do 2 phone screens that last ~45 minutes. Coding questions are the average DS and algo, but wrapped in some use scenario context, which is helpful. Mine included: lower/uppercase permutations, simple json parsing, implementing a simple socket based client (could lookup docs online). You need to produce *running code (this is true for both phone and onsite), but that shouldn't make you nervous. Arch/Design questions is what got me. You're expected to know database/relation design, indexing, different layers of caching and lookup optimization as if you do this all day every day. You can answer these Q's in either Sql or NoSql context. Then there are 2 quirky culture/fit interviews. Know why you want to work there, be ready to share some experiences from traveling (and hopefully using AirBnB), and have something new to teach your interviewer in a few minutes. That part is actually fun. All in all a nice experience and anyone you interact with are pleasant and helpful.
