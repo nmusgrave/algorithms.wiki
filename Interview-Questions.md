@@ -91,18 +91,21 @@ Note: if capacity is a power of 2, faster to use (n & buffer.size()) instead of 
         }
     }
 
+
 # [Scheduling: Hosting Guests](http://www.glassdoor.com/Interview/Provide-a-set-of-positive-integers-an-array-of-integers-Each-integer-represent-number-of-nights-user-request-on-Airbnb-QTN_939288.htm)
 Given a set of positive integers, where each integer represents the number of nights of a guest's stay. Since a host needs at least one day between each request, adjacent integers can not be selected. Design and implement an algorithm to maximize the number of nights a host is booked for.
 
-Examples:
-+ Given: [1, 2, 3] ===&gt; return: 4, by picking 1 and 3
-+ Given: [5, 1, 2, 6] ===&gt; return: 11, by picking 5 and 6
-+ Given: [5, 1, 2, 6, 20, 2] ===&gt; return: 27, by picking 5, 2, 20
+**Examples**
+
+1. Given: [1, 2, 3]; return 4, by picking 1 and 3 
+
+2. Given: [5, 1, 2, 6]; return 11, by picking 5 and 6 
+
+3. Given: [5, 1, 2, 6, 20, 2]; return 27, by picking 5, 2, 20
 
 
     // Assume at least 3 bookings
     // Complexity: Time O(N), Space O(N)
-
     int schedule_bookings(int[] schedule) {
         // opt[i] = maximum number of days for first i bookings in schedule
         int opt[] = new int[schedule.length()];
@@ -119,28 +122,26 @@ Examples:
 
 
 # Word Search
-Given a set of words, and a matrix of letters, find all the words in the matrix that are in the dictionary. (Going across, down or diagonally)  
-
-    Set<String> word_search(Set<String> words, char[][] matrix) {
-        Set<String> found;
-        return found;
-    }
-
-
+Given a collection of words, and a matrix of letters, find all the words in the matrix that are in the dictionary. (Going across, down or diagonally)  
 
 # Airbnb
-After the initial housekeeping with recruiters you do 2 phone screens that last ~45 minutes. Coding questions are the average DS and algo, but wrapped in some use scenario context, which is helpful. Mine included: lower/uppercase permutations, simple json parsing, implementing a simple socket based client (could lookup docs online). You need to produce *running code (this is true for both phone and onsite), but that shouldn't make you nervous. Arch/Design questions is what got me. You're expected to know database/relation design, indexing, different layers of caching and lookup optimization as if you do this all day every day. You can answer these Q's in either Sql or NoSql context. Then there are 2 quirky culture/fit interviews. Know why you want to work there, be ready to share some experiences from traveling (and hopefully using AirBnB), and have something new to teach your interviewer in a few minutes. That part is actually fun. All in all a nice experience and anyone you interact with are pleasant and helpful.
+* lower/uppercase permutations
+* simple json parsing
+* implementing a simple socket based client (could lookup docs online)
+* database/relation design, indexing, different layers of caching and lookup optimization as if you do this all day every day. 
+* Lots of tree questions
+  * implement a BST
+  * score sudden-death tournament results with a minimal binary tree data structure. Store a set of sudden-death tournament results in a compact format (eg. a bit array) and a set of predicted match results (also in a bit array). Score the predictions, giving one point per correctly guessed match, without unpacking the bit array into a more convenient format (ie. you have to traverse the tree in-place). 
+  * encode an alien dictionary using a tree and then produce a dictionary using topological traversal
+* rebuild Twitter from the ground up scaling/architecture question
 
-# [Airbnb](http://www.glassdoor.com/Interview/1-find-all-the-combinations-of-a-string-in-lowercase-and-uppercase-For-example-string-ab-and-gt-ab-Ab-aB-AB-QTN_582954.htm)
-1. find all the combinations of a string in lowercase and   uppercase. For example, string "ab" -&gt; "ab", "Ab", "aB", "AB". So, you will have 2^n (n = number of chars in the string) output strings. The goal is for you to test each of these string and see if it match a hidden string. 2. Implement a simple regex parser which, given a string and a pattern, returns a boolean indicating whether the input matches the pattern. By simple, we mean that the regex can only contain special character: * (star), . (dot), + (plus). The star means what you'd expect, that there will be zero or more of previous character in that place in the pattern. The dot means any character for that position. The plus means one or more of previous character in that place in the pattern. 
+## [(various)](http://www.glassdoor.com/Interview/1-find-all-the-combinations-of-a-string-in-lowercase-and-uppercase-For-example-string-ab-and-gt-ab-Ab-aB-AB-QTN_582954.htm)
+* find all the combinations of a string in lowercase and uppercase. For example, string "ab" -&gt; "ab", "Ab", "aB", "AB". So, you will have 2^n (n = number of chars in the string) output strings. The goal is for you to test each of these string and see if it match a hidden string. 
+* Implement a simple regex parser which, given a string and a pattern, returns a boolean indicating whether the input matches the pattern. By simple, we mean that the regex can only contain special character: * (star), . (dot), + (plus). The star means what you'd expect, that there will be zero or more of previous character in that place in the pattern. The dot means any character for that position. The plus means one or more of previous character in that place in the pattern. 
 
 	
 # Edit distance
 Find all words from a dictionary that are x edit distance away. 
-
-# Airbnb
-nline editor) with an engineer, which in turn lead to an onsite. The onsite was very long, and had me talking to about 7 different team members (mostly engineers, and one interview with a designer for cultural fit); it lasted the entire day. Lots of tree questions (implement a BST, score sudden-death tournament results with a minimal binary tree data structure, encode an alien dictionary using a tree and then produce a dictionary using topological traversal), and a "rebuild Twitter from the ground up" scaling/architecture question.
- Store a set of sudden-death tournament results in a compact   format (eg. a bit array) and a set of predicted match results (also in a bit array). Score the predictions, giving one point per correctly guessed match, without unpacking the bit array into a more convenient format (ie. you have to traverse the tree in-place). 
 
 # Web
 Describe what happens when you enter a url in the web browser  
@@ -149,7 +150,10 @@ Describe what happens when you enter a url in the web browser
 Sort a list of numbers in which each number is at a distance k from its actual position  
 
 # Intersection
-You have a plain with lots of rectangles on it, find out how many of them intersect  
+You have a plain with lots of rectangles on it. Determine out how many of them intersect  
 
 # Non-technical
-Some of the culture/personality questions were quite off the wall and hard to answer. For example, explaining to a non-technical interviewer how one would be able to identify elegant code. 
+* explain how to identify elegant code
+* why you want to work there
+* describe traveling experience
+* teach interviewer something in a few minutes
