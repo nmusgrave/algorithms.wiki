@@ -1,10 +1,93 @@
-# Coins
-Return the coins combination with the minimum number of coins.
-
+## Knapsack: Making Change
+Given some target number N and set of coin denominations, return the smallest combination of coins.
 Time complexity O(MN), where M is the target value and N is the number of distinct coins. Space O(M)
 
-# Circular Buffer
-Implement using an array
+coin_values = [1, 5, 10, 25]
+int target
+
+**greedy approach**: iterate over the given coin values from greatest to smallest. On each iteration, select as many of that coin_value as possible to reach target. Return a combination, where combination[i] denotes denotes number of coin_values[i] in solution. 
+
+However, does not work for all coin denominations.
+Proof: Consider US coin system, with 20 cent coin. Find combination for target = 40. Greedy solution selects [25, 10, 5]. Since size(greedy) > size(optimal), the greedy solution is non-optimal.
+
+Complexity: Time O(M), where M is target value. Space O(N), where N is number of coins.
+
+**dynamic programming**: build up array of optimal solutions for target values from 0 to given, where some optimal solution opt is as follows:
+
+opt(i) = for some coin in coin_values: {min of 1 + opt(i - coin)}
+    
+    int[target] cost; // number of coins for ith solution
+    int[target] store; // coin stored for ith solution
+    int min = infinity
+    // build up subproblem solutions
+    for (int i = 1; i < target; i++) {
+        for (int coin in coin_values) {
+            if (cost[i - coin] < min) {
+                cost[i] = cost[i - coin] + 1;
+                min = cost[i];
+                store[i] = coin;
+            }
+        }
+    }
+    // backtrace to output final solution
+    int i = target;
+    while (i > 0) {
+        print(store[i]);
+        i -= store[i];
+    }
+
+Complexity: Time O(M N), Space O(M N).
+
+# Implement thread-safe circular buffer
+A reference to the next writable and readable locations are stored. To distinguish between an empty and a full buffer, there is always one empty slot between tail and head.
+
+Note: if capacity is a power of 2, faster to use (n & buffer.size()) instead of modulo, to wrap around the indices.
+
+    class CircularBuffer {
+        int[] buffer;
+        // next spot for reading
+        int head;
+        // next spot for writing
+        int tail;
+        mutex mtx;
+        condition_variable cv_dequeue;
+        condition_variable cv_enqueue;
+
+        public CircularBuffer(int capacity) {
+            buffer = new int[capacity + 1]; // to account for open slot that is maintained
+            head, tail = 0;
+            mutex = new mutex();
+            cv_dequeue = new condition_variable();
+            cv_enqueue = new condition_variable();
+        }
+
+        int size() {
+           return (tail - head) % buffer.size();
+        }
+
+        bool enqueue(int item) {
+            mtx.lock();
+            // wait until there is space to insert
+            while (tail == (head - 1) % buffer.size())
+                cv_enqueue.wait();
+            buffer[tail] = item;
+            tail = (tail + 1) % buffer.size();
+            cv_dequeue.signal();
+            mtx.unlock();
+        }
+
+        int dequeue() {
+            mtx.lock();
+            // wait until there is an item to read
+            while (head == tail)
+                cv_dequeue.wait();
+            int result = buffer[head];
+            head = (head + 1) % buffer.size();
+            cv_enqueue.signal();
+            mtx.unlock();
+            return result;
+        }
+    }
 
 # [Airbnb Hosting](http://www.glassdoor.com/Interview/Provide-a-set-of-positive-integers-an-array-of-integers-Each-integer-represent-number-of-nights-user-request-on-Airbnb-QTN_939288.htm)
  Provide a set of positive integers (an array of integers   ). Each integer represent number of nights user request on Airbnb.com. If you are a host, you need to design and implement an algorithm to find out the maximum number a nights you can accommodate. The constrain is that you have to reserve at least one day between each request, so that you have time to clean the room. Example: 1) Input: [1, 2, 3] ===&gt; output: 4, because you will pick 1 and 3 2) input: [5, 1, 2, 6] ===&gt; output: 11, because you will pick 5 and 6 3) input: [5, 1, 2, 6, 20, 2] ===&gt; output: 27, because you will pick 5, 2, 20 
@@ -37,4 +120,3 @@ You have a plain with lots of rectangles on it, find out how many of them inters
 
 # Non-technical
 Some of the culture/personality questions were quite off the wall and hard to answer. For example, explaining to a non-technical interviewer how one would be able to identify elegant code. 
-
