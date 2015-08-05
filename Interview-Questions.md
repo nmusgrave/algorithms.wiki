@@ -122,7 +122,29 @@ Given a set of positive integers, where each integer represents the number of ni
 
 
 # Word Search
-Given a collection of words, and a matrix of letters, find all the words in the matrix that are in the dictionary. (Going across, down or diagonally)  
+Given a dictionary of words, and a matrix of letters, find all the words in the matrix that are in the dictionary. (Going across, down or diagonally)  
+
+
+    find_word(char[][] letters, Trie words, String so_far, int i, int j, int down, int right) {
+        so_far += letters[i + down][j + right];
+        if (words.contains(so_far))
+            words.remove(so_far);
+        if (words.contains_prefix(so_far))
+            find_words(letters, words, so_far, i + down, j + right, down, right);
+    }
+
+    word_search(char[][] letters, Trie words) {
+        for (int i = 0; i < letters.size(); i++) {
+            for (int j = 0; j < letters[0].size(); j++) {
+                String tmp = new String(letters[i][j]));
+                if (words.contains_prefix(tmp)) {
+                    find_word(Trie, tmp, 0, 1);
+                    find_word(Trie, tmp, 1, 1);
+                    find_word(Trie, tmp, 1, 0);
+                }
+            }
+        }
+    }
 
 # Airbnb
 * lower/uppercase permutations
