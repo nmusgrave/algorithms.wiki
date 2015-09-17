@@ -1,4 +1,4 @@
-# Synchronization Variables
+# Synchronization Variables (notes from Anderson's and Dahlin's textbook)
 
 ## Lock
 
@@ -14,8 +14,21 @@ Locks support mutual exclusion, to make the execution of some code segment appea
   * progress can be made if multiple threads attempt to acquire the lock (liveness)
   * bounded waiting, to limit the number of times other threads acquire the lock before a specific thread does (liveness)
 
+### Implementation
 
-## Spinlock
+Uni-Processor v1
+* disable interrupts
+* provides mutual exclusion
+* system could be unresponsive for long periods
+* can't trust user-level program with interrupts disabled
+
+Uni-Processor v2
+* disable interrupts to change lock's state, then re-enable
+* acquire: disable interrupts, move this thread to waiting queue, re-enable interrupts
+* release: disable interrupts, schedule a thread, re-enable interrupts
+
+Multiprocessor Spinlock
+* 
 
 ## Condition Variable
 
