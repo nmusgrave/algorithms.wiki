@@ -1,4 +1,6 @@
-# Synchronization Variables (notes from Anderson's and Dahlin's textbook)
+# Synchronization Variables
+
+(notes from Anderson's and Dahlin's textbook)
 
 ## Lock
 
@@ -95,6 +97,7 @@ A spinlock protects against interrupts when updating the condition variable's in
            readylist->remove(currentThreadControlBlock)
            waiting.add(currentThreadControlBlock)
            lock->release()
+           sp_lock.release()
            suspend()
            enable_interrupts()
            lock->acquire()
