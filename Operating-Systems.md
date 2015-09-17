@@ -16,19 +16,32 @@ Locks support mutual exclusion, to make the execution of some code segment appea
 
 ### Implementation
 
-Uni-Processor v1
+Uni-Processor
 * disable interrupts
 * provides mutual exclusion
 * system could be unresponsive for long periods
 * can't trust user-level program with interrupts disabled
 
-Uni-Processor v2
+Uni-Processor Queuing
 * disable interrupts to change lock's state, then re-enable
 * acquire: disable interrupts, move this thread to waiting queue, re-enable interrupts
 * release: disable interrupts, schedule a thread, re-enable interrupts
 
 Multiprocessor Spinlock
-* 
+* atomic instructions to test and set a bit
+* ok to use if locks held for short periods
+* 0 = free, 1 = busy
+* acquire() { while(test_and_set(&value)) {} }
+* release() { value = 0 }
+
+Multiprocessor Queuing
+* spinlock to protect lock attributes
+* thread attempts to acquire the spinlock
+  * once acquired, can update lock's state
+  * otherwise, put lock's waiting queue
+* when lock is released, some thread from its waiting queue is scheduled
+* must disable interrupts when moving thread to waiting queue
+* waiting queue should be protected by its own spinlock
 
 ## Condition Variable
 
@@ -53,7 +66,6 @@ The condition variable works on conjunction with a mutex lock. The lock protects
 * broadcast(): takes all threads off the waiting queue into the run queue. Invoked while holding a lock and changing state.
 * condition variables are memoryless
 
-
 ### Hansen/Mesa vs. Hoare Semantics
 
 Hansen/Mesa: Condition variables implement signal by taking a waiting thread and putting it on the run queue. When they are scheduled to run, the thread my block while it attempts to re-gain the lock. Must wait in a loop. These are most commonly used, and have better support for code modularity.
@@ -70,3 +82,27 @@ Hoare: Signal immediately pauses the calling thread, passes lock ownership to a 
         wait(&lock)
     }
 
+### Implementation
+
+A spinlock protects against interrupts when updating the condition variable's internal state. A waiting queue keeps track of threads waiting to receive a signal from the condition variable. 
+
+    class CV {
+        SpinLock sp_lock
+        Queue waiting
+        wait(Lock *lock) {
+           sp_lock.acquire()
+           disable_interrupts()
+           readylist->remove(currentThreadControlBlock)
+           waiting.add(currentThreadControlBlock)
+           lock->release()
+           suspend()
+           enable_interrupts()
+           lock->acquire()
+        }
+        signal() {
+           disable_interrupts()
+           if (waiting.notEmpty())
+               // schedule a thread
+           enable_interrupts()
+        }
+    }
