@@ -15,6 +15,9 @@
 * dimensionality reduction: map inputs to lower-dimensional space
 
 
+# Algorithms
+
+
 # Sources
 [Wiki](https://en.wikipedia.org/wiki/Machine_learning#Types_of_problems_and_tasks)
 
